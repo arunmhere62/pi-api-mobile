@@ -29,7 +29,7 @@ type RequestWithUser = {
 @ApiTags('pg-tenant-tickets')
 @Controller('pg/tickets')
 @UseGuards(HeadersValidationGuard, JwtAuthGuard)
-@RbacResource('ticket')
+@RbacResource('tenant_ticket')
 @ApiBearerAuth()
 export class PgTicketsController {
   constructor(private readonly tenantTicketsService: TenantTicketsService) {}
@@ -80,7 +80,7 @@ export class PgTicketsController {
   }
 
   @Post(':id/comments')
-  @RequirePermission('ticket_edit')
+  @RequirePermission('tenant_ticket_edit')
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Reply to a ticket (owner side)' })
   @ApiResponse({ status: 404, description: 'Ticket not found' })
